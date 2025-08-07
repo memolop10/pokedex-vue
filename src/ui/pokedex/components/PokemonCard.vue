@@ -5,7 +5,17 @@
                 <span v-if="liked">❤️</span>
                 <span v-if="!liked">🤍</span>
             </div>
-        
+        <div class="flex justify-around mt-2">
+          <label class="mr-4">
+            <input type="checkbox" :checked="isMyTeamSelected" @change="toggleMyTeam" />
+            My Team
+          </label>
+          <label>
+            <input type="checkbox" :checked="isRivalTeamSelected" @change="toggleRivalTeam" />
+            Rival Team
+          </label>
+        </div>
+
   <figure class="hover:cursor-pointer" @click="goToPokemon">
     <img
       :src="pokemon.imageUrl"
@@ -39,6 +49,8 @@ const router = useRouter()
 const store = inject<Store>('store')!
 
 const { addFavoritesPokemon, isFavorite } = store.preferencePokemons;
+const { isInMyTeam, isInRivalTeam, addToMyTeam, removeFromMyTeam, addToRivalTeam, removeFromRivalTeam } = store.pokemonTeams;
+
 
 const liked = computed(() => isFavorite(pokemon))
 
@@ -46,6 +58,25 @@ const liked = computed(() => isFavorite(pokemon))
  const goToPokemon = () => {
    router.push({ name:"pokemon-info", params:{ id: pokemon.id } })
  }
+
+const isMyTeamSelected = computed(() => isInMyTeam(pokemon));
+const isRivalTeamSelected = computed(() => isInRivalTeam(pokemon));
+
+const toggleMyTeam = () => {
+  if (isMyTeamSelected.value) {
+    removeFromMyTeam(pokemon.id);
+  } else {
+    addToMyTeam(pokemon);
+  }
+};
+
+const toggleRivalTeam = () => {
+  if (isRivalTeamSelected.value) {
+    removeFromRivalTeam(pokemon.id);
+  } else {
+    addToRivalTeam(pokemon);
+  }
+};
 
 </script>
 

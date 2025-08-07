@@ -1,7 +1,6 @@
 import { type InjectionKey, provide, ref, watch } from "vue";
 import type { PokemonsState } from "./pokemons.state";
 import { getPokemonById, getPokemons } from "../../api/pokemons-service";
-//import type { PokemonREST } from "../../models/pokemon-rest.interface";
 import type { Pokemon } from "../../entity/pokemon.interface";
 
 

@@ -4,8 +4,6 @@ import type { PreferencePokemonsState } from "./preference-pokemons.state";
 
 
 
-
-
 export const PreferencePokemonsKey = Symbol() as InjectionKey<PreferencePokemonsState>
 
 

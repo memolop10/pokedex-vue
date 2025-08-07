@@ -14,9 +14,22 @@
     <section class="flex flex-wrap gap-5 justify-around">
       <PokemonCard v-for="(pokemon) in pokemons" :key="pokemon.id" :pokemon="pokemon"/> 
     </section>
-    <section>
 
+    <section class="flex justify-around mt-10">
+      <div>
+        <h2 class="text-center font-bold">My Team</h2>
+        <div class="flex gap-4">
+          <PokemonCard v-for="poke in myTeam" :key="poke.id" :pokemon="poke" />
+        </div>
+      </div>
+      <div>
+        <h2 class="text-center font-bold">Rival Team</h2>
+        <div class="flex gap-4">
+          <PokemonCard v-for="poke in rivalTeam" :key="poke.id" :pokemon="poke" />
+        </div>
+      </div>
     </section>
+
   </div>
 </template>
 
@@ -28,7 +41,9 @@ import type { Store } from '../../../domain/stores/store';
 const store = inject<Store>('store')!;
 
 const { pokemons, loadPokemons, nextPage, prevPage } = store.pokemons;
-const { pokemonsFavorites, addFavoritesPokemon } = store.preferencePokemons;
+const { pokemonsFavorites } = store.preferencePokemons;
+const { myTeam, rivalTeam } = store.pokemonTeams;
+
 
 onMounted(() => {
    loadPokemons()
